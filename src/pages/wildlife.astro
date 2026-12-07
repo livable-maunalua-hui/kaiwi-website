@@ -2,8 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import { Image } from 'astro:assets';
-import { nativePlants, monkSeals, redTailedTropicBirds, koleaBirds, iwaBirds, type Photo } from '../data/photos';
-import yellowFacedBee from '../assets/photos/yellow-faced-bees/yellow-faced-bee.jpeg';
+import { nativePlants, monkSeals, redTailedTropicBirds, koleaBirds, iwaBirds } from '../data/photos';
 
 const plantNames = [
   'Hinahina kū kahakai', 'Nohu', 'Maiapilo', 'Naupaka kahakai', 'ʻAʻaliʻi', 'ʻOhai',
@@ -22,27 +21,11 @@ const plants = nativePlants.map((photo, index) => ({
   description: plantDescriptions[index],
 }));
 
-interface WildlifeEntry {
-  photo: Photo;
-  name: string;
-  description: string;
-  credit?: string;
-}
-
-const wildlife: WildlifeEntry[] = [
+const wildlife = [
   { photo: monkSeals[0], name: 'Hawaiian monk seal', description: 'The Hawaiian monk seal is an endangered native marine mammal. Seals may come ashore to rest; observe from a respectful distance and never approach or disturb them.' },
   { photo: redTailedTropicBirds[0], name: 'Red-tailed tropicbird', description: 'A graceful seabird often seen soaring above coastal cliffs and open ocean. Its long red tail streamers make it distinctive in flight.' },
   { photo: koleaBirds[0], name: 'Kōlea (Pacific golden-plover)', description: 'Kōlea are migratory shorebirds that visit Hawaiʻi and forage in open grassy and coastal areas.' },
   { photo: iwaBirds[2], name: 'ʻIwa (great frigatebird)', description: 'ʻIwa are large seabirds with long, narrow wings. They soar over the ocean and coastal landscape, often without needing to land.' },
-  {
-    photo: {
-      src: yellowFacedBee,
-      alt: 'Small dark bees on a stem beside a yellow flower',
-    },
-    name: 'Hawaiian yellow-faced bee',
-    description: 'This endangered native bee has been documented along the Kaiwi Coast. It visits native flowers and helps pollinate coastal plants.',
-    credit: 'Photo by Sheldon Plentovich / USFWS',
-  },
 ];
 ---
 
@@ -69,20 +52,13 @@ const wildlife: WildlifeEntry[] = [
       <p class="lead">Hover or tap for more info about each animal.</p>
       <div class="gallery">
         {wildlife.map((item) => (
-          <figure class="wildlife-card" role="button" tabindex="0" aria-expanded="false" aria-label={[item.name + '.', item.description, item.credit].filter(Boolean).join(' ')}>
+          <figure class="wildlife-card" role="button" tabindex="0" aria-expanded="false" aria-label={`${item.name}. ${item.description}`}>
             <Image src={item.photo.src} alt={item.photo.alt} widths={[320, 480, 640]} sizes="(min-width: 900px) 25vw, (min-width: 560px) 50vw, 100vw" format="webp" quality={74} loading="lazy" />
-            <figcaption>
-              {item.name}
-              {item.credit && <small class="photo-credit">{item.credit}</small>}
-            </figcaption>
+            <figcaption>{item.name}</figcaption>
             <div class="hover-description"><strong>{item.name}</strong><p>{item.description}</p></div>
           </figure>
         ))}
       </div>
-    </section>
-    <section class="wrap gallery-section">
-      <h2>Help care for the Kaiwi Coast</h2>
-      <a class="btn" href="/get-involved">Find volunteer opportunities</a>
     </section>
   </main>
 </Layout>
@@ -95,7 +71,6 @@ const wildlife: WildlifeEntry[] = [
   .wildlife-card { position: relative; overflow: hidden; margin: 0; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); isolation: isolate; }
   .wildlife-card :global(img) { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
   .wildlife-card figcaption { padding: 9px 12px; font-weight: 650; }
-  .photo-credit { display: block; margin-top: 3px; color: var(--muted); font-weight: 400; }
   .hover-description { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 18px; color: white; background: rgba(8, 39, 43, .91); opacity: 0; transition: opacity .18s ease; }
   .hover-description p { margin: 8px 0 0; }
   .wildlife-card:hover .hover-description, .wildlife-card:focus .hover-description, .wildlife-card:focus-within .hover-description { opacity: 1; }

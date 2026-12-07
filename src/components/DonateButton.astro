@@ -1,18 +1,7 @@
 ---
-import { site } from "../data/site";
-
-interface Props {
-  label?: string;
-}
-
-const { label = "Donate" } = Astro.props;
+import { site } from '../data/site';
+interface Props { label?: string }
+const { label = 'Donate' } = Astro.props;
 ---
 
-<a
-  class:list={["btn", "gold"]}
-  href={site.donateUrl}
-  target="_blank"
-  rel="noopener noreferrer"
->
-  {label}
-</a>
+<a class="btn gold" href={site.donateUrl} target="_blank" rel="noopener noreferrer">{label}</a>

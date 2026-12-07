@@ -1,30 +1,274 @@
 ---
 import { site } from '../data/site';
 
-const params = new URLSearchParams({
-  ctz: site.timeZone,
-  mode: 'MONTH',
-  showTitle: '0',
-  showPrint: '0',
-  showTabs: '1',
-  showCalendars: '0',
-  showTz: '0',
-  wkst: '1',
-  bgcolor: '#ffffff',
-  src: site.calendarId,
-  color: '#0E6B73',
-});
-const src = `https://calendar.google.com/calendar/embed?${params}`;
+const calendarId = site.calendarId;
+const timeZone = site.timeZone;
 ---
 
-<div class="panel">
-  <iframe title="Kaiwi Coast volunteer events calendar" src={src} loading="lazy"></iframe>
-</div>
-<p class="hint">To sign up for an event, click it and follow the link in its description.</p>
+<section class="calendar-widget" data-calendar-id={calendarId} data-time-zone={timeZone} aria-label="Kaiwi Coast events calendar">
+  <div class="calendar-heading">
+    <div>
+      <h2 class="month-title" aria-live="polite">Loading calendar…</h2>
+      <p class="calendar-description">Choose a category to see upcoming Kaiwi Coast activities.</p>
+    </div>
+    <div class="month-controls" aria-label="Calendar month controls">
+      <button class="month-button previous-month" type="button" aria-label="Previous month">‹</button>
+      <button class="month-button next-month" type="button" aria-label="Next month">›</button>
+    </div>
+  </div>
+
+  <div class="filters" role="group" aria-label="Filter calendar by category">
+    <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="filter-button" data-filter="events" aria-pressed="false"><span class="dot blue"></span>Events</button>
+    <button type="button" class="filter-button" data-filter="volunteering" aria-pressed="false"><span class="dot green"></span>Volunteering</button>
+    <button type="button" class="filter-button" data-filter="announcements" aria-pressed="false"><span class="dot red"></span>Announcements</button>
+  </div>
+
+  <div class="calendar-status" role="status" aria-live="polite">Connecting to Google Calendar…</div>
+  <div class="events-list"></div>
+</section>
+
+<p class="hint">To sign up for an event, open it and follow the link in its description.</p>
+
+<script>
+  const widget = document.querySelector('.calendar-widget');
+
+  if (widget) {
+    const calendarId = widget.dataset.calendarId;
+    const timeZone = widget.dataset.timeZone || 'Pacific/Honolulu';
+    const apiKey = import.meta.env.PUBLIC_GOOGLE_CALENDAR_API_KEY;
+    const monthTitle = widget.querySelector('.month-title');
+    const status = widget.querySelector('.calendar-status');
+    const eventsList = widget.querySelector('.events-list');
+    const filterButtons = [...widget.querySelectorAll('.filter-button')];
+    const previousButton = widget.querySelector('.previous-month');
+    const nextButton = widget.querySelector('.next-month');
+
+    let shownMonth = new Date();
+    shownMonth = new Date(shownMonth.getFullYear(), shownMonth.getMonth(), 1);
+    let selectedFilter = 'all';
+    let monthEvents = [];
+    let palette = {};
+
+    const monthFormatter = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone });
+    const dateFormatter = new Intl.DateTimeFormat('en-US', {
+      weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone
+    });
+    const timeFormatter = new Intl.DateTimeFormat('en-US', {
+      hour: 'numeric', minute: '2-digit', timeZone
+    });
+
+    function dateForApi(date) {
+      return new Date(Date.UTC(date.getFullYear(), date.getMonth(), 1)).toISOString();
+    }
+
+    function nextMonthStart(date) {
+      return new Date(Date.UTC(date.getFullYear(), date.getMonth() + 1, 1)).toISOString();
+    }
+
+    function getCategory(colorId) {
+      if (!colorId || !palette[colorId]) return null;
+      const hex = palette[colorId].background;
+      const match = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+      if (!match) return null;
+      const value = parseInt(match[1], 16);
+      const r = (value >> 16) & 255;
+      const g = (value >> 8) & 255;
+      const b = value & 255;
+      const max = Math.max(r, g, b) / 255;
+      const min = Math.min(r, g, b) / 255;
+      const delta = max - min;
+      let hue = 0;
+      if (delta !== 0) {
+        if (max === r / 255) hue = 60 * (((g - b) / 255 / delta) % 6);
+        else if (max === g / 255) hue = 60 * (((b - r) / 255 / delta) + 2);
+        else hue = 60 * (((r - g) / 255 / delta) + 4);
+      }
+      if (hue < 0) hue += 360;
+      const saturation = max === 0 ? 0 : delta / max;
+      if (saturation < 0.18) return null;
+      if (hue >= 185 && hue <= 255) return 'events';
+      if (hue >= 75 && hue < 185) return 'volunteering';
+      if (hue <= 15 || hue >= 345) return 'announcements';
+      return null;
+    }
+
+    function eventStart(event) {
+      const value = event.start?.dateTime || event.start?.date;
+      if (!value) return null;
+      // Google returns all-day dates without a time; use midday UTC so Honolulu
+      // displays the intended calendar day rather than the previous evening.
+      return event.start?.date ? new Date(`${value}T12:00:00Z`) : new Date(value);
+    }
+
+    function eventEnd(event) {
+      const value = event.end?.dateTime || event.end?.date;
+      return value ? new Date(value) : null;
+    }
+
+    function makeElement(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text !== undefined) element.textContent = text;
+      return element;
+    }
+
+    function renderEvents() {
+      monthTitle.textContent = monthFormatter.format(shownMonth);
+      eventsList.replaceChildren();
+      const visibleEvents = monthEvents.filter(event => selectedFilter === 'all' || event.category === selectedFilter);
+
+      if (visibleEvents.length === 0) {
+        const empty = makeElement('p', 'empty-state', selectedFilter === 'all'
+          ? 'There are no calendar events scheduled for this month.'
+          : 'There are no events in this category for this month.');
+        eventsList.append(empty);
+        return;
+      }
+
+      visibleEvents.forEach(event => {
+        const start = eventStart(event);
+        const end = eventEnd(event);
+        const card = makeElement('article', `event-card ${event.category}`);
+        const date = makeElement('div', 'event-date');
+        if (start) {
+          date.append(makeElement('span', 'event-day', new Intl.DateTimeFormat('en-US', { day: '2-digit', timeZone }).format(start)));
+          date.append(makeElement('span', 'event-month', new Intl.DateTimeFormat('en-US', { month: 'short', timeZone }).format(start)));
+        }
+        const details = makeElement('div', 'event-details');
+        details.append(makeElement('span', 'event-category', event.categoryLabel));
+        details.append(makeElement('h3', 'event-title', event.summary || 'Untitled event'));
+        if (start) {
+          const isAllDay = Boolean(event.start?.date);
+          const when = isAllDay ? 'All day' : timeFormatter.format(start);
+          const dateText = dateFormatter.format(start);
+          const timeText = end && !isAllDay ? ` – ${timeFormatter.format(end)}` : '';
+          details.append(makeElement('p', 'event-time', `${dateText} · ${when}${timeText}`));
+        }
+        if (event.location) details.append(makeElement('p', 'event-location', event.location));
+        if (event.description) {
+          const description = makeElement('p', 'event-description', event.description.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim());
+          details.append(description);
+        }
+        if (event.htmlLink) {
+          const link = makeElement('a', 'event-link', 'View event details');
+          link.href = event.htmlLink;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          details.append(link);
+        }
+        card.append(date, details);
+        eventsList.append(card);
+      });
+    }
+
+    async function loadCalendar() {
+      if (!apiKey) {
+        monthTitle.textContent = monthFormatter.format(shownMonth);
+        status.textContent = 'The Google Calendar API key has not been added yet. Add PUBLIC_GOOGLE_CALENDAR_API_KEY to your .env file to display events.';
+        return;
+      }
+
+      status.textContent = 'Loading events…';
+      eventsList.replaceChildren();
+      const timeMin = dateForApi(shownMonth);
+      const timeMax = nextMonthStart(shownMonth);
+      const base = 'https://www.googleapis.com/calendar/v3';
+      const calendarPath = encodeURIComponent(calendarId);
+
+      try {
+        const [colorsResponse, eventsResponse] = await Promise.all([
+          fetch(`${base}/colors?key=${encodeURIComponent(apiKey)}`),
+          fetch(`${base}/calendars/${calendarPath}/events?key=${encodeURIComponent(apiKey)}&singleEvents=true&orderBy=startTime&maxResults=2500&timeMin=${encodeURIComponent(timeMin)}&timeMax=${encodeURIComponent(timeMax)}`)
+        ]);
+        if (!colorsResponse.ok || !eventsResponse.ok) {
+          const failedResponse = !colorsResponse.ok ? colorsResponse : eventsResponse;
+          const errorData = await failedResponse.json().catch(() => ({}));
+          throw new Error(errorData.error?.message || 'Google Calendar could not be loaded. Check the API key and calendar permissions.');
+        }
+        const [colorsData, eventsData] = await Promise.all([colorsResponse.json(), eventsResponse.json()]);
+        palette = colorsData.event || {};
+        monthEvents = (eventsData.items || []).map(event => {
+          const category = getCategory(event.colorId);
+          const categoryLabels = { events: 'Event', volunteering: 'Volunteering', announcements: 'Announcement' };
+          return { ...event, category, categoryLabel: categoryLabels[category] || 'Uncategorized' };
+        }).filter(event => event.category && event.status !== 'cancelled');
+        monthEvents.sort((a, b) => eventStart(a) - eventStart(b));
+        status.textContent = '';
+        renderEvents();
+      } catch (error) {
+        status.textContent = error.message || 'Something went wrong while loading the calendar.';
+        monthTitle.textContent = monthFormatter.format(shownMonth);
+      }
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        selectedFilter = button.dataset.filter;
+        filterButtons.forEach(item => {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        renderEvents();
+      });
+    });
+
+    previousButton.addEventListener('click', () => {
+      shownMonth = new Date(shownMonth.getFullYear(), shownMonth.getMonth() - 1, 1);
+      loadCalendar();
+    });
+    nextButton.addEventListener('click', () => {
+      shownMonth = new Date(shownMonth.getFullYear(), shownMonth.getMonth() + 1, 1);
+      loadCalendar();
+    });
+
+    loadCalendar();
+    // Refresh periodically so edits made in Google Calendar appear without a site redeploy.
+    window.setInterval(loadCalendar, 5 * 60 * 1000);
+  }
+</script>
 
 <style>
-  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; overflow: hidden; }
-  iframe { width: 100%; height: 680px; border: 0; display: block; }
-  .hint { color: var(--muted); font-size: 0.92rem; margin: 12px 0 0; }
-  @media (max-width: 700px) { iframe { height: 600px; } }
+  .calendar-widget { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .calendar-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .month-title { margin: 0 0 5px; font-size: 1.45rem; }
+  .calendar-description { margin: 0; color: var(--muted); }
+  .month-controls { display: flex; gap: 8px; }
+  .month-button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); font-size: 1.7rem; line-height: 1; cursor: pointer; }
+  .month-button:hover { background: #f1f6f6; }
+  .filters { display: flex; flex-wrap: wrap; gap: 9px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .filter-button { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: white; color: var(--ink); font: inherit; cursor: pointer; }
+  .filter-button.active { border-color: var(--sea); background: #edf6f5; font-weight: 700; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot.blue { background: #4285f4; }
+  .dot.green { background: #34a853; }
+  .dot.red { background: #ea4335; }
+  .calendar-status { color: var(--muted); padding: 20px 0; }
+  .calendar-status:empty { display: none; }
+  .events-list { display: grid; gap: 12px; padding-top: 16px; }
+  .event-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 16px; border: 1px solid var(--line); border-left: 5px solid #4285f4; border-radius: 12px; background: white; }
+  .event-card.volunteering { border-left-color: #34a853; }
+  .event-card.announcements { border-left-color: #ea4335; }
+  .event-date { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: start; border-radius: 9px; background: #edf4ff; color: #2459a6; padding: 8px 4px; }
+  .volunteering .event-date { background: #eaf6ed; color: #26733c; }
+  .announcements .event-date { background: #fff0ee; color: #b83227; }
+  .event-day { font-size: 1.45rem; font-weight: 750; line-height: 1.1; }
+  .event-month { font-size: .8rem; text-transform: uppercase; font-weight: 700; }
+  .event-category { display: inline-block; margin-bottom: 4px; color: #2459a6; font-size: .78rem; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; }
+  .volunteering .event-category { color: #26733c; }
+  .announcements .event-category { color: #b83227; }
+  .event-title { margin: 0 0 5px; font-size: 1.12rem; }
+  .event-time, .event-location, .event-description { margin: 4px 0; color: var(--muted); font-size: .94rem; }
+  .event-description { white-space: pre-line; }
+  .event-link { display: inline-block; margin-top: 8px; color: var(--sea); font-weight: 700; text-decoration: underline; }
+  .empty-state { color: var(--muted); padding: 12px 0; }
+  .hint { color: var(--muted); font-size: .92rem; margin: 12px 0 0; }
+  @media (max-width: 600px) {
+    .calendar-widget { padding: 16px; }
+    .calendar-heading { align-items: flex-start; }
+    .calendar-description { font-size: .9rem; }
+    .filter-button { padding: 7px 10px; font-size: .9rem; }
+    .event-card { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; padding: 12px; }
+  }
 </style>
