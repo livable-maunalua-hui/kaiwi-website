@@ -3,14 +3,18 @@
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div>
+    <div class="credits">
       <p>© {new Date().getFullYear()} Kaiwi Coalition. All rights reserved.</p>
       <p>Made with Aloha by the WPI Fall 2026 IQP Team.</p>
       <p>Photos by <a href="https://hawkinsbiggins.com/" target="_blank" rel="noopener noreferrer">Hawkins Biggins</a>.</p>
     </div>
     <div class="social">
-      <a href="https://www.facebook.com/kaiwicoast" target="_blank" rel="noopener noreferrer">Facebook: Kaiwi Coalition</a>
-      <a href="mailto:kaiwi@lhkh.org">Email Kaiwi Coalition</a>
+      <a href="https://www.facebook.com/kaiwicoast" target="_blank" rel="noopener noreferrer" aria-label="Kaiwi Coalition on Facebook (opens in a new tab)" title="Facebook">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.6H7.4v3.3h2.8V22h3.3z"/></svg>
+      </a>
+      <a href="mailto:kaiwi@lhkh.org" target="_blank" rel="noopener noreferrer" aria-label="Email kaiwi@lhkh.org (opens in a new tab)" title="Email">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 5.5h17a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m3 7 9 6.5L21 7"/></svg>
+      </a>
     </div>
   </div>
 </footer>
@@ -19,6 +23,8 @@
   .site-footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 0.9rem; margin-top: 24px; }
   p { margin: 0 0 4px; }
   .footer-grid { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
-  .social { display: flex; flex-direction: column; gap: 6px; }
+  .social { display: flex; flex-direction: row; gap: 10px; }
+  .social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--sea); background: var(--surface); border: 1px solid var(--line); transition: background .15s ease, color .15s ease; }
+  .social a:hover { background: var(--sea); color: #fff; }
   @media (max-width: 620px) { .footer-grid { flex-direction: column; } }
 </style>

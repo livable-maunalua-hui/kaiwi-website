@@ -109,4 +109,5 @@ export const events: TimelineEvent[] = [
     text: 'Kaiwi Explorations 2018 opens Parcel 1 to the public with two days of guided hikes. New partners join the Kaiwi Coalition: Livable Hawaiʻi Kai Hui and The Trust for Public Land welcome Hui Nalu Canoe Club, Kamehameha Schools, and the Sierra Club of Hawaiʻi Oʻahu Group. Together, the community helped save the Kaiwi Coast mauka lands, completing a 40-year movement to protect the entire Kaiwi Coast. The Kaiwi Coalition and Livable Hawaiʻi Kai Hui, together with the DLNR Division of State Parks, dedicate a bronze plaque at the Makapuʻu Point Lighthouse Trail honoring the many residents who opposed urban development along the coast.',
     images: [{ src: plaque.src, alt: plaque.alt }],
   },
+  
 ];

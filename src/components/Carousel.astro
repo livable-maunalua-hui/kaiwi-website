@@ -26,7 +26,9 @@ const { images } = Astro.props;
 
   <div class="overlay">
     <div class="wrap">
-      <slot />
+      <div class="hero-title" data-hero-title>
+        <slot />
+      </div>
       <div class="captions">
         {images.map((img, i) => (
           <p class={`caption${i === 0 ? ' active' : ''}`} aria-hidden={i === 0 ? 'false' : 'true'} set:html={img.caption ?? ''} />
@@ -57,6 +59,9 @@ const { images } = Astro.props;
   }
   .overlay > .wrap { width: 100%; }
   .overlay :global(h1) { color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4); }
+  .overlay :global(h1 .tag) { display: block; font-size: 0.5em; font-weight: 400; font-style: italic; letter-spacing: 0.01em; margin-top: 0.15em; }
+  .hero-title { transition: opacity 0.4s ease; }
+  .hero-title.hidden { opacity: 0; }
   .captions { display: grid; max-width: min(62ch, 100%); margin-bottom: 8px; }
   .caption {
     grid-area: 1 / 1; margin: 0; font-size: 1.15rem; line-height: 1.45; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
@@ -71,7 +76,7 @@ const { images } = Astro.props;
     min-width: 40px; height: 40px; padding: 0 14px; font: 600 0.95rem system-ui, sans-serif; cursor: pointer;
   }
   .controls button:hover { background: #fff; }
-  @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } .caption { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } .caption, .hero-title { transition: none; } }
 </style>
 
 <script>
@@ -83,6 +88,7 @@ const { images } = Astro.props;
       const slides = track.children.length;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const captions = Array.from(root.querySelectorAll<HTMLElement>('.caption'));
+      const title = root.querySelector<HTMLElement>('[data-hero-title]');
       let hovering = false;
       let shown = 0;
       let frame = 0;
@@ -92,6 +98,7 @@ const { images } = Astro.props;
       const showCaption = (i: number) => {
         if (i === shown) return;
         shown = i;
+        title?.classList.toggle('hidden', i !== 0);
         captions.forEach((c, n) => {
           c.classList.toggle('active', n === i);
           c.setAttribute('aria-hidden', String(n !== i));

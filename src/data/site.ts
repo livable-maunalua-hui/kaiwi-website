@@ -15,7 +15,7 @@ export const site = {
   // YouTube video ID (the part after v= in the link)
   filmId: 'Nz_gndVh1es',
 
-  builtBy: ['Lucas Cote', 'Charlie Deschaine', 'Andrew Demicco', 'Joseph D\u2019Angelo'],
+  builtBy: ['Joseph D\u2019Angelo', 'Charlie Deschaine', 'Andrew Demicco', 'Lucas Cote'],
 
   // Optional footer line for photo credit
   photoCredit: '',

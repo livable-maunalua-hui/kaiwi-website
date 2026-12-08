@@ -46,11 +46,22 @@ const wildlife: WildlifeEntry[] = [
 ];
 ---
 
-<Layout title="Wildlife" description="Explore native plants and wildlife of the Kaiwi Coast.">
+<Layout title="Flora & Fauna" description="Explore the native plants and wildlife of the dry, windswept Kaiwi Coast.">
   <PageHero title="Flora & Fauna" image={nativePlants[0]} />
   <main>
+    <section class="wrap intro">
+      <p>
+        The Kaiwi Coast on Oʻahu’s southeastern tip, stretching roughly seven miles from Maunalua Bay to Makapuʻu Point,
+        features a dry, windswept coastal ecosystem. Within the protected Kaiwi State Scenic Shoreline, active conservation
+        projects support hardy native coastal plants, endangered pollinators, nesting seabirds, and seasonal marine life.
+        Because the area receives minimal rainfall and strong salt spray, its vegetation consists of drought- and
+        salt-tolerant native ground covers, grasses, and shrubs.
+      </p>
+  
+  
+    </section>
 
-    <section class="wrap gallery-section">
+    <section class="wrap gallery-section" id="plants">
       <h2>Native plants</h2>
       <p class="lead">Hover or tap for more info about each plant.</p>
       <div class="gallery">
@@ -64,7 +75,7 @@ const wildlife: WildlifeEntry[] = [
       </div>
     </section>
 
-    <section class="wrap gallery-section">
+    <section class="wrap gallery-section" id="wildlife">
       <h2>Native wildlife</h2>
       <p class="lead">Hover or tap for more info about each animal.</p>
       <div class="gallery">
@@ -88,7 +99,10 @@ const wildlife: WildlifeEntry[] = [
 </Layout>
 
 <style>
-  .gallery-section { padding-top: 38px; padding-bottom: 8px; }
+  .intro { padding-top: 40px; }
+  .intro p { font-size: 1.15rem; max-width: none; }
+  .intro .jump { font-size: 1rem; color: var(--muted); }
+  .gallery-section { padding-top: 38px; padding-bottom: 8px; scroll-margin-top: 1rem; }
   .lead { color: var(--muted); margin: 0 0 16px; max-width: 70ch; }
   .gallery-section { border-top: 1px solid var(--line); margin-top: 30px; }
   .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }

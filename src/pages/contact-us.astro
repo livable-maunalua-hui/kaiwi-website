@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+
+const [a, b, c, d] = site.builtBy;
 ---
 
 <Layout title="Contact Us" description="Contact the Kaiwi Coalition about the Kaiwi Coast.">
@@ -7,13 +10,13 @@ import Layout from '../layouts/Layout.astro';
     <h1>Contact Us</h1>
     <p>Have a question about the Kaiwi Coast or getting involved? Send us a message or contact the Kaiwi Coalition directly.</p>
     <div class="contact-details">
-      <p><strong>Phone:</strong> <a href="tel:+18088648081">808 864 8081</a></p>
-      <p><strong>Email:</strong> <a href="mailto:kaiwi@lhkh.org">kaiwi@lhkh.org</a></p>
+      <p><strong>Phone:</strong> <a href="tel:+18088648081" target="_blank" rel="noopener noreferrer">808 864 8081</a></p>
+      <p><strong>Email:</strong> <a href="mailto:kaiwi@lhkh.org" target="_blank" rel="noopener noreferrer">kaiwi@lhkh.org</a></p>
       <p><strong>Mail:</strong> P.O. Box 25493, Honolulu, Hawaii 96825</p>
     </div>
 
     <h2>Send us a message</h2>
-    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <form name="contact" method="POST" action="/mahalo" data-netlify="true" netlify-honeypot="bot-field" data-astro-reload>
       <input type="hidden" name="form-name" value="contact" />
       <p class="hidden"><label>Leave this empty: <input name="bot-field" /></label></p>
       <label>Name<input name="name" autocomplete="name" required /></label>
@@ -21,6 +24,8 @@ import Layout from '../layouts/Layout.astro';
       <label>Message<textarea name="message" rows="6" required></textarea></label>
       <button class="btn" type="submit">Send message</button>
     </form>
+
+    <p class="credit">This website was made by the WPI student team: {a}, {b}, {c}, and {d}.</p>
   </main>
 </Layout>
 
@@ -34,4 +39,5 @@ import Layout from '../layouts/Layout.astro';
   textarea { resize: vertical; }
   button { justify-self: start; }
   .hidden { display: none; }
+  .credit { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
 </style>

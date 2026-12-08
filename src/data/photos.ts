@@ -16,6 +16,7 @@ export function photo(folder: string, n: number, alt: string, caption?: string):
 }
 
 export const carousel: Photo[] = [
+  photo('kaiwi-mauka', 8, 'Hikers on a dry, shrub-covered ridge on Kaiwi Mauka with Koko Head and the ocean beyond', 'Kaiwi Mauka, from the mountain lands to the sea'),
   photo('sandy-beach', 1, 'Footprints in golden sand at sunrise on Sandy Beach', 'Sunrise at Awāwamalu (Sandy Beach)'),
   photo('makapuu', 2, 'View from the Makapuʻu cliffs over a sandy bay and offshore islets', 'Makapuʻu Peninsula looking windward'),
   photo('scenics', 1, 'Waves breaking against black lava rock on the Kaiwi shoreline', 'Napaia (Alan Davis) Shoreline'),
@@ -26,7 +27,6 @@ export const carousel: Photo[] = [
   photo('scenics', 3, 'A rocky tide pool with green hills in the distance', 'Kaʻiliʻili (Alan Davis) tidal pools'),
   photo('koko-head', 4, 'Sunset over the coast with Koko Head in the distance', 'Kuamoʻokane (Kokohead) sunrise above Hanauma Bay'),
   photo('peles-chair', 7, 'Turquoise water along the coast below a distant headland', 'Kahoʻohaihai (Alan Davis)'),
-  photo('kaiwi-mauka', 8, 'Hikers on a ridge with the coastline in the distance', 'Kaiwi Mauka land'),
   photo('sandy-beach', 9, 'The sun setting behind a splashing wave', 'Wave splash at Awāwamalu (Sandy Beach) at sunrise'),
   photo('scenics', 4, 'Clear shallow water over golden sand with green hills beyond', 'Kahoʻohaihai (Alan Davis)'),
   photo('iwa-birds', 8, 'An ʻiwa (frigatebird) soaring against a blue sky', 'ʻIwa bird soaring'),

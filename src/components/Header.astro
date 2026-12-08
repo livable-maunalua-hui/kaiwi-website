@@ -7,7 +7,7 @@ const nav = [
   { href: '/', label: 'Home' },
   { href: '/get-involved', label: 'Get Involved' },
   { href: '/history', label: 'History' },
-  { href: '/wildlife', label: 'Flora & Fauna' },
+  { href: '/flora-fauna', label: 'Flora & Fauna' },
   { href: '/contact-us', label: 'Contact Us' },
 ];
 
@@ -17,7 +17,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="Kaiwi Coast home">
-      <Image src={logo} alt="Kaiwi Coast — Mauka to Makai" width={260} height={41} />
+      <Image src={logo} alt="Kaiwi Coast — Mauka to Makai" width={260} height={41} densities={[1, 2, 3]} quality={95} format="png" loading="eager" />
     </a>
 
     <button

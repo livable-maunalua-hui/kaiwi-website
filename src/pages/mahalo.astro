@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import { photo } from '../data/photos';
+
+const hero = photo('scenics', 4, '');
+---
+
+<Layout title="Mahalo" description="Mahalo for contacting the Kaiwi Coalition.">
+  <div class="hero">
+    <Image src={hero.src} alt="" widths={[800, 1280, 1920]} sizes="100vw" format="webp" quality={70} loading="eager" />
+    <div class="wrap">
+      <h1>Mahalo!</h1>
+    </div>
+  </div>
+  <main class="wrap thanks">
+    <p class="lead">Thank you for reaching out to the Kaiwi Coalition. We’ve received your message and we’ll be in touch soon.</p>
+    <p>In the meantime, explore the Kaiwi Coast or find a way to get involved.</p>
+    <p class="actions">
+      <a class="btn" href="/get-involved">Get involved</a>
+      <a class="btn gold" href="/">Back to home</a>
+    </p>
+  </main>
+</Layout>
+
+<style>
+  .hero { position: relative; display: flex; align-items: flex-end; min-height: clamp(200px, 28vw, 300px); padding: 40px 0 28px; color: #fff; background: #0a2a2e; overflow: hidden; }
+  .hero :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5, 25, 28, 0.8), rgba(5, 25, 28, 0.2)); }
+  .hero .wrap { position: relative; z-index: 1; width: 100%; }
+  h1 { color: #fff; margin-bottom: 0; }
+  .thanks { padding-block: 40px; }
+  .lead { font-size: 1.3rem; max-width: 60ch; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+</style>

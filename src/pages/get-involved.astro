@@ -15,14 +15,14 @@ const careCards = [
     title: 'Plants',
     image: nativePlants[0],
     description: 'Learn about the native coastal plants that help protect the land and provide habitat.',
-    href: '/flora-fauna',
+    href: '/flora-fauna#plants',
     linkText: 'Explore plants →',
   },
   {
     title: 'Wildlife',
     image: redTailedTropicBirds[0],
     description: 'Discover the seabirds, monk seals, and other wildlife that depend on healthy coastal habitats.',
-    href: '/wildlife',
+    href: '/flora-fauna#wildlife',
     linkText: 'Explore wildlife →',
   },
 ];
@@ -34,7 +34,12 @@ const careCards = [
   <PageHero title="Get Involved" image={getInvolvedHero} />
   <main>
     <section class="wrap">
+      <p class="intro">
+        Thank you for your interest to get more involved with the majestic Kaiwi Coast! Activities listed on this page
+        range from volunteer days to special events and important announcements. Scroll down, sign up and get involved!
+      </p>
       <h2>Upcoming events</h2>
+      <p class="lead">The calendar below includes volunteer opportunities, hikes, races, cultural activities, and general announcements.</p>
       <Calendar />
     </section>
 
@@ -74,6 +79,7 @@ const careCards = [
   section { padding-top: 40px; padding-bottom: 8px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .intro { font-size: 1.2rem; max-width: none; margin: 0 0 24px; }
   .lead { color: var(--muted); margin: 0 0 16px; max-width: 65ch; }
   .care-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .care-card { display: flex; flex-direction: column; overflow: hidden; color: var(--ink); text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: transform .18s ease, box-shadow .18s ease; }
