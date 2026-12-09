@@ -1,68 +1,103 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import PageHero from '../components/PageHero.astro';
-import Calendar from '../components/Calendar.astro';
-import SignupButton from '../components/SignupButton.astro';
-import DonateButton from '../components/DonateButton.astro';
-import { explorationsPhotos, nativePlants, redTailedTropicBirds, iwaBirds } from '../data/photos';
-import { Image } from 'astro:assets';
-import getInvolvedHeroImage from '../assets/photos/get-involved-hero.jpg';
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import Calendar from "../components/Calendar.astro";
+import SignupButton from "../components/SignupButton.astro";
+import DonateButton from "../components/DonateButton.astro";
+import {
+  explorationsPhotos,
+  nativePlants,
+  redTailedTropicBirds,
+  iwaBirds,
+} from "../data/photos";
+import { Image } from "astro:assets";
+import getInvolvedHeroImage from "../assets/photos/get-involved-hero.jpg";
 
-const getInvolvedHero = { src: getInvolvedHeroImage, alt: 'Kaiwi Coast volunteers gathered outdoors during a stewardship activity' };
+const getInvolvedHero = {
+  src: getInvolvedHeroImage,
+  alt: "Kaiwi Coast volunteers gathered outdoors during a stewardship activity",
+};
 
 const careCards = [
   {
-    title: 'Plants',
+    title: "Plants",
     image: nativePlants[0],
-    description: 'Learn about the native coastal plants that help protect the land and provide habitat.',
-    href: '/flora-fauna#plants',
-    linkText: 'Explore plants →',
+    description:
+      "Learn about the native coastal plants that help protect the land and provide habitat.",
+    href: "/flora-fauna#plants",
+    linkText: "Explore plants →",
   },
   {
-    title: 'Wildlife',
+    title: "Wildlife",
     image: redTailedTropicBirds[0],
-    description: 'Discover the seabirds, monk seals, and other wildlife that depend on healthy coastal habitats.',
-    href: '/flora-fauna#wildlife',
-    linkText: 'Explore wildlife →',
+    description:
+      "Discover the seabirds, monk seals, and other wildlife that depend on healthy coastal habitats.",
+    href: "/flora-fauna#wildlife",
+    linkText: "Explore wildlife →",
   },
 ];
 ---
 
-
-
-<Layout title="Get Involved" description="Find volunteer events caring for the Kaiwi Coast and sign up to stay in touch.">
+<Layout
+  title="Get Involved"
+  description="Find volunteer events caring for the Kaiwi Coast and sign up to stay in touch."
+>
   <PageHero title="Get Involved" image={getInvolvedHero} />
   <main>
     <section class="wrap">
       <p class="intro">
-        Thank you for your interest to get more involved with the majestic Kaiwi Coast! Activities listed on this page
-        range from volunteer days to special events and important announcements. Scroll down, sign up and get involved!
+        Thank you for your interest to get more involved with the majestic Kaiwi
+        Coast! Activities listed on this page range from volunteer days to
+        special events and important announcements. Scroll down, sign up and get
+        involved!
       </p>
       <h2>Upcoming events</h2>
-      <p class="lead">The calendar below includes volunteer opportunities, hikes, races, cultural activities, and general announcements.</p>
+      <p class="lead">
+        The calendar below includes volunteer opportunities, hikes, races,
+        cultural activities, and general announcements.
+      </p>
       <Calendar />
     </section>
 
     <section class="wrap two">
       <div class="card">
         <h2>Stay in touch</h2>
-        <p class="lead">Get news about the Kaiwi Coast and new volunteer opportunities.</p>
+        <p class="lead">
+          Get news about the Kaiwi Coast and new volunteer opportunities.
+        </p>
         <SignupButton />
       </div>
       <div class="card">
         <h2>Support the work</h2>
-        <p class="lead">Donations help Livable Maunalua Hui protect and care for the Kaiwi Coast. Handled by PayPal</p>
-        <DonateButton label="Donate to LMH" />
+        <p class="lead">
+          Donations help us protect and care for the Kaiwi Coast.
+        </p>
+        <DonateButton label="Donate" />
       </div>
     </section>
 
     <section class="wrap caring">
       <h2>What you’ll be caring for</h2>
-      <p class="lead">Help care for the native plants and wildlife that make the Kaiwi Coast a special place.</p>
+      <p class="lead">
+        Help care for the native plants and wildlife that make the Kaiwi Coast a
+        special place.
+      </p>
       <div class="care-grid">
         {careCards.map((card) => (
-          <a class="care-card" href={card.href} aria-label={`Learn more about ${card.title}`}>
-            <Image src={card.image.src} alt={card.image.alt} widths={[400, 640, 800]} sizes="(min-width: 800px) 33vw, 100vw" format="webp" quality={76} loading="lazy" />
+          <a
+            class="care-card"
+            href={card.href}
+            aria-label={`Learn more about ${card.title}`}
+          >
+            <Image
+              src={card.image.src}
+              alt={card.image.alt}
+              widths={[400, 640, 800]}
+              sizes="(min-width: 800px) 33vw, 100vw"
+              format="webp"
+              quality={76}
+              loading="lazy"
+            />
             <div class="care-copy">
               <h3>{card.title}</h3>
               <p>{card.description}</p>
@@ -76,18 +111,79 @@ const careCards = [
 </Layout>
 
 <style>
-  section { padding-top: 40px; padding-bottom: 8px; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
-  .intro { font-size: 1.2rem; max-width: none; margin: 0 0 24px; }
-  .lead { color: var(--muted); margin: 0 0 16px; max-width: 65ch; }
-  .care-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  .care-card { display: flex; flex-direction: column; overflow: hidden; color: var(--ink); text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: transform .18s ease, box-shadow .18s ease; }
-  .care-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(15, 45, 48, .12); }
-  .care-card :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-  .care-copy { padding: 16px 18px 18px; }
-  .care-copy h3 { font-size: 1.25rem; }
-  .care-copy p { color: var(--muted); margin: 0 0 12px; }
-  .care-copy span { color: var(--sea); font-weight: 650; }
-  @media (max-width: 800px) { .two, .care-grid { grid-template-columns: 1fr; } }
+  section {
+    padding-top: 40px;
+    padding-bottom: 8px;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .intro {
+    font-size: 1.2rem;
+    max-width: none;
+    margin: 0 0 24px;
+  }
+  .lead {
+    color: var(--muted);
+    margin: 0 0 16px;
+    max-width: 65ch;
+  }
+  .care-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .care-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .care-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(15, 45, 48, 0.12);
+  }
+  .care-card :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+  .care-copy {
+    padding: 16px 18px 18px;
+  }
+  .care-copy h3 {
+    font-size: 1.25rem;
+  }
+  .care-copy p {
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .care-copy span {
+    color: var(--sea);
+    font-weight: 650;
+  }
+  @media (max-width: 800px) {
+    .two,
+    .care-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
