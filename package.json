@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "deploy": "npx netlify-cli deploy --prod --dir=dist"
   },
   "dependencies": {
     "astro": "^5.18.0"

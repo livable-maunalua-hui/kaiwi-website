@@ -1,24 +1,34 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import PageHero from '../components/PageHero.astro';
-import Timeline from '../components/Timeline.astro';
-import { Image } from 'astro:assets';
-import { site } from '../data/site';
-import { historyHero, plaque } from '../data/photos';
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import Timeline from "../components/Timeline.astro";
+import { Image } from "astro:assets";
+import { site } from "../data/site";
+import { historyHero, plaque } from "../data/photos";
 ---
 
-<Layout title="History" description="How a community came together to protect the Kaiwi Coast.">
+<Layout
+  title="History"
+  description="How a community came together to protect the Kaiwi Coast."
+>
   <PageHero title="History of the Kaiwi Coast" image={historyHero} />
   <main>
     <section class="wrap">
       <h2>Timeline of the protection</h2>
-      <p class="lead">From 1972 to today, residents, nonprofits, and agencies worked together to protect the Kaiwi Coast, mauka to makai, from urban development. Select a year to read what happened.</p>
+      <p class="lead">
+        From 1972 to today, residents, nonprofits, and agencies worked together
+        to protect the Kaiwi Coast, mauka to makai, from urban development.
+        Select a year to read what happened.
+      </p>
       <Timeline />
     </section>
 
     <section class="wrap">
       <h2>They Saved the Kaiwi Coast</h2>
-      <p class="lead">A short film (about 6 minutes) on how residents, conservation groups, and agencies worked together to protect the coast.</p>
+      <p class="lead">
+        A short film (about 6 minutes) on how residents, conservation groups,
+        and agencies worked together to protect the coast.
+      </p>
       <div class="video">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${site.filmId}`}
@@ -29,57 +39,145 @@ import { historyHero, plaque } from '../data/photos';
           referrerpolicy="strict-origin-when-cross-origin"
         ></iframe>
       </div>
-      <p class="hint"><a href={`https://www.youtube.com/watch?v=${site.filmId}`} target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+      <p class="hint">
+        <a
+          href={`https://www.youtube.com/watch?v=${site.filmId}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Watch on YouTube
+        </a>
+      </p>
     </section>
 
     <section class="wrap two">
       <figure>
-        <Image src={plaque.src} alt={plaque.alt} widths={[480, 800, 1200]} sizes="(min-width: 800px) 50vw, 100vw" format="webp" quality={78} loading="lazy" />
+        <Image
+          src={plaque.src}
+          alt={plaque.alt}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 800px) 50vw, 100vw"
+          format="webp"
+          quality={78}
+          loading="lazy"
+        />
       </figure>
       <div>
         <h2>Honoring the community</h2>
         <p>
-          A bronze plaque at Makapuʻu, placed in 2018, thanks the many residents from all parts of Oʻahu who, over four
-          decades, opposed urban development along the Kaiwi Coast, mauka to makai.
+          A bronze plaque at Makapuʻu, placed in 2018, thanks the many residents
+          from all parts of Oʻahu who, over four decades, opposed urban
+          development along the Kaiwi Coast, mauka to makai.
         </p>
-        <p>Their aloha ʻāina protected the landscape, native plant and animal habitats, and the cultural and historic values of the Kaiwi Coast for generations to come.</p>
+        <p>
+          Their aloha ʻāina protected the landscape, native plant and animal
+          habitats, and the cultural and historic values of the Kaiwi Coast for
+          generations to come.
+        </p>
       </div>
     </section>
 
     <section class="wrap cultural-history">
       <h2>Kaiwi Mauka</h2>
       <p class="lead">
-        The story of this land reaches back well beyond the last 50 years of the effort to protect it. Long before the
-        timeline above began, Kaiwi Mauka was already a place with its own names, stories, and character.
+        The story of this land reaches back well beyond the last 50 years of the
+        effort to protect it. Long before the timeline above began, Kaiwi Mauka
+        was already a place with its own names, stories, and character.
       </p>
       <p>
-        Ka-iwi translates to “the bone” and is described as a “road and cave, Mauna-lua, Honolulu.” Kaiwi Mauka is located on the southeastern side of Maunalua, near Makapuʻu, and is generally viewed as arid…
+        Ka-iwi translates to “the bone” and is described as a “road and cave,
+        Mauna-lua, Honolulu.” Kaiwi Mauka is located on the southeastern side of
+        Maunalua, near Makapuʻu, and is generally viewed as arid…
       </p>
       <p>
-        Kaiwi Mauka, along with the rest of this ʻāina, faces southerly storms that generate high surf, dry out the land with sea spray, and offer abundant yet perilous fishing. This is reflected in the ʻōlelo noʻeau (Hawaiian proverb), <em>Kai pakī o Maunalua</em> — the spraying sea of Maunalua.
+        Kaiwi Mauka, along with the rest of this ʻāina, faces southerly storms
+        that generate high surf, dry out the land with sea spray, and offer
+        abundant yet perilous fishing. This is reflected in the ʻōlelo noʻeau
+        (Hawaiian proverb), <em>Kai pakī o Maunalua</em> — the spraying sea of
+        Maunalua.
       </p>
       <p class="source-label">Want to learn more?</p>
       <p class="source-links">
-        <a href="https://storymaps.arcgis.com/stories/3a32ec6ff77f45e9810c223898ea2ea5" target="_blank" rel="noopener noreferrer">Explore the Kaiwi Coast StoryMap</a> ·
-        <a href="https://drive.google.com/file/d/1F2nGr_pUXfFgm-5pN9siXUYwSrW6CwIl/view?usp=sharing" target="_blank" rel="noopener noreferrer">Kaiwi Stewardship Guide / Management Plan</a> ·
-        <a href="https://hnldoc.ehawaii.gov/hnldoc/document-download?id=21786" target="_blank" rel="noopener noreferrer">East Honolulu Watershed Management Plan (2024)</a>
+        <a
+          href="https://storymaps.arcgis.com/stories/3a32ec6ff77f45e9810c223898ea2ea5"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Explore the Kaiwi Coast StoryMap
+        </a>{" "}
+        ·
+        <!-- <a href="https://drive.google.com/file/d/1F2nGr_pUXfFgm-5pN9siXUYwSrW6CwIl/view?usp=sharing" target="_blank" rel="noopener noreferrer">Kaiwi Stewardship Guide / Management Plan</a> ·-->
+        <a
+          href="https://hnldoc.ehawaii.gov/hnldoc/document-download?id=21786"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          East Honolulu Watershed Management Plan (2024)
+        </a>
       </p>
     </section>
   </main>
 </Layout>
 
 <style>
-  section { padding-top: 40px; padding-bottom: 8px; }
-  .lead { color: var(--muted); margin: 0 0 16px; max-width: 58ch; }
-  .cultural-history { padding-bottom: 24px; }
-  .cultural-history .lead { font-size: 1.1rem; }
-  .cultural-history .source-label { margin: 22px 0 8px; font-weight: 650; }
-  .source-links { font-size: 0.95rem; }
-  .video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; }
-  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .hint { margin: 10px 0 0; font-size: 0.92rem; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
-  figure { margin: 0; }
-  figure :global(img) { width: 100%; height: auto; border-radius: var(--radius); display: block; }
-  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+  section {
+    padding-top: 40px;
+    padding-bottom: 8px;
+  }
+  .lead {
+    color: var(--muted);
+    margin: 0 0 16px;
+    max-width: 58ch;
+  }
+  .cultural-history {
+    padding-bottom: 24px;
+  }
+  .cultural-history .lead {
+    font-size: 1.1rem;
+  }
+  .cultural-history .source-label {
+    margin: 22px 0 8px;
+    font-weight: 650;
+  }
+  .source-links {
+    font-size: 0.95rem;
+  }
+  .video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #000;
+  }
+  .video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .hint {
+    margin: 10px 0 0;
+    font-size: 0.92rem;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+  figure {
+    margin: 0;
+  }
+  figure :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    display: block;
+  }
+  @media (max-width: 800px) {
+    .two {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
